@@ -1,0 +1,15 @@
+# Secrets and local environment
+.env
+venv/
+
+# Python / test caches
+__pycache__/
+.pytest_cache/
+
+# Local tool settings and build artifacts
+.claude/
+*.zip
+
+# Private build instructions (not part of the public product)
+CLAUDE.md
+PROMPT.md

@@ -1,0 +1,69 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	guard_step_input([guard_step_input]):::first
+	guard_step(guard_step)
+	WithFallbacks(WithFallbacks)
+	route_message_input(route_message_input)
+	route_message_output(route_message_output)
+	emergency_reply(emergency_reply)
+	add_quote_numbers(add_quote_numbers)
+	Parallel\3creply\3eInput_1(Parallel<reply>Input)
+	Parallel\3creply\3eOutput_1(Parallel<reply>Output)
+	ChatPromptTemplate_1(ChatPromptTemplate)
+	ChatGroq_1(ChatGroq)
+	StrOutputParser_1(StrOutputParser)
+	Passthrough_1(Passthrough)
+	refusal_reply(refusal_reply)
+	handoff_reply(handoff_reply)
+	add_policy_sections(add_policy_sections)
+	Parallel\3creply\3eInput_2(Parallel<reply>Input)
+	Parallel\3creply\3eOutput_2(Parallel<reply>Output)
+	ChatPromptTemplate_2(ChatPromptTemplate)
+	ChatGroq_2(ChatGroq)
+	StrOutputParser_2(StrOutputParser)
+	Passthrough_2(Passthrough)
+	find_cited_ids(find_cited_ids)
+	Parallel\3ccustomer_reply\2cstaff_ticket\3eInput(Parallel<customer_reply,staff_ticket>Input)
+	Parallel\3ccustomer_reply\2cstaff_ticket\3eOutput([Parallel<customer_reply,staff_ticket>Output]):::last
+	get_customer_reply(get_customer_reply)
+	build_staff_ticket(build_staff_ticket)
+	guard_step_input --> guard_step;
+	guard_step --> WithFallbacks;
+	route_message_input --> emergency_reply;
+	emergency_reply --> route_message_output;
+	ChatPromptTemplate_1 --> ChatGroq_1;
+	ChatGroq_1 --> StrOutputParser_1;
+	Parallel\3creply\3eInput_1 --> ChatPromptTemplate_1;
+	StrOutputParser_1 --> Parallel\3creply\3eOutput_1;
+	Parallel\3creply\3eInput_1 --> Passthrough_1;
+	Passthrough_1 --> Parallel\3creply\3eOutput_1;
+	add_quote_numbers --> Parallel\3creply\3eInput_1;
+	route_message_input --> add_quote_numbers;
+	Parallel\3creply\3eOutput_1 --> route_message_output;
+	route_message_input --> refusal_reply;
+	refusal_reply --> route_message_output;
+	route_message_input --> handoff_reply;
+	handoff_reply --> route_message_output;
+	ChatPromptTemplate_2 --> ChatGroq_2;
+	ChatGroq_2 --> StrOutputParser_2;
+	Parallel\3creply\3eInput_2 --> ChatPromptTemplate_2;
+	StrOutputParser_2 --> Parallel\3creply\3eOutput_2;
+	Parallel\3creply\3eInput_2 --> Passthrough_2;
+	Passthrough_2 --> Parallel\3creply\3eOutput_2;
+	add_policy_sections --> Parallel\3creply\3eInput_2;
+	Parallel\3creply\3eOutput_2 --> find_cited_ids;
+	route_message_input --> add_policy_sections;
+	find_cited_ids --> route_message_output;
+	WithFallbacks --> route_message_input;
+	Parallel\3ccustomer_reply\2cstaff_ticket\3eInput --> get_customer_reply;
+	get_customer_reply --> Parallel\3ccustomer_reply\2cstaff_ticket\3eOutput;
+	Parallel\3ccustomer_reply\2cstaff_ticket\3eInput --> build_staff_ticket;
+	build_staff_ticket --> Parallel\3ccustomer_reply\2cstaff_ticket\3eOutput;
+	route_message_output --> Parallel\3ccustomer_reply\2cstaff_ticket\3eInput;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
